@@ -1,0 +1,35 @@
+\documentclass[border=4pt]{standalone}
+\input{style}
+\pgfplotsset{lat/.style={xmode=log, log basis x=2, xtick={512,2048,4096,8192,16384},
+  xticklabels={512,2048,4096,8192,16384}, xlabel={GPUs (200\textsuperscript{3} base cells each)}, xmin=400, xmax=20000}}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1, horizontal sep=1.8cm}, lat]
+\nextgroupplot[title={Subcycled: 240 coarse steps}, ylabel={step-loop seconds}, ymin=0, ymax=620, legend style={at={(0.03,0.98)}, anchor=north west}]
+  \addplot[mfc3] table[x=np, y=mfcsub] {data/lattice.dat}; \addlegendentry{MFC}
+  \addplot[mfc1] table[x=np, y=mfcoldsub] {data/lattice.dat}; \addlegendentry{MFC before reset fix}
+  \ifamrex
+  \addplot[amrex] table[x=np, y=cnssub] {data/lattice.dat}; \addlegendentry{AMReX CNS}
+  \fi
+  \addplot[pelec] table[x=np, y=pelecsub] {data/lattice.dat}; \addlegendentry{PeleC}
+  \addplot[mfc2, dotted] table[x=np, y=mfcuni] {data/lattice.dat}; \addlegendentry{MFC uniform}
+\nextgroupplot[title={Lock-step: 240 coarse steps}, ylabel={step-loop seconds}, ymin=0, ymax=100]
+  \addplot[mfc3] table[x=np, y=mfclock] {data/lattice.dat};
+  \addplot[mfc1] table[x=np, y=mfcoldlock] {data/lattice.dat};
+  \ifamrex
+  \addplot[amrex] table[x=np, y=cnslock] {data/lattice.dat};
+  \fi
+  \addplot[pelec] table[x=np, y=peleclock] {data/lattice.dat};
+  \addplot[mfc2, dotted] table[x=np, y=mfcuni] {data/lattice.dat};
+\nextgroupplot[title={Weak-scaling efficiency from 512}, ylabel={time at 512 / time at N}, ymin=0.3, ymax=1.05,
+  legend pos=south west]
+  \addplot[mfc3] table[x=np, y expr=119.3/\thisrow{mfcsub}] {data/lattice.dat}; \addlegendentry{MFC subcycled}
+  \addplot[mfc3, dashed, mark options={solid}] table[x=np, y expr=41.9/\thisrow{mfclock}] {data/lattice.dat};
+  \addlegendentry{MFC lock-step}
+  \ifamrex
+  \addplot[amrex] table[x=np, y expr=62.0/\thisrow{cnssub}] {data/lattice.dat}; \addlegendentry{CNS subcycled}
+  \fi
+  \addplot[pelec] table[x=np, y expr=157.6/\thisrow{pelecsub}] {data/lattice.dat}; \addlegendentry{PeleC subcycled}
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

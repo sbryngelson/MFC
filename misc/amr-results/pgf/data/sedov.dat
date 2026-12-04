@@ -1,0 +1,19 @@
+# Sedov, periodic unit box, t = 0.08; err = L1 of density averaged onto 64^3 / L1(rho_exact - 1); gpus = GPU-seconds
+# kind: amr = base N^3 + 1 level (N = 128, 256); uni = uniform (256^3, 512^3)
+code kind gpus err
+mfc amr 323 0.098
+mfc amr 2193 0.059
+mfc uni 370 0.105
+mfc uni 4419 0.060
+cns amr 125 0.109
+cns amr 852 0.061
+cns uni 120 0.108
+cns uni 1846 0.060
+pelec amr 223 0.149
+pelec amr 2492 0.081
+pelec uni 397 0.150
+pelec uni 5332 0.081
+athenak amr 318 0.118
+athenak amr 1300 0.069
+athenak uni 286 0.117
+athenak uni 4216 0.069

@@ -17,5 +17,10 @@ Rebuild after new results land:
 - `interface_error`: L1 error in the coarse-fine band relative to the uniform fine grid, minmod vs quartic.
 - `rhs_models`: RHS ns/cell for the same numerics in HIP, C+OpenMP and Fortran+OpenMP variants.
 - `convergence`: subcycled minus lock-step solution vs level-0 dt (minmod vs quartic).
+- `lattice_scaling`: 3D_amr_blast_lattice weak scaling 512-16384 GCDs, MFC (before and after the flux-register reset
+  fix) vs AMReX CNS vs PeleC, subcycled and lock-step; data/lattice.dat (from docs/documentation/amr.md#amr-scaling).
+- `lattice_phases`: MFC subcycled step loop split into fine RHS, coarse step, regrid and other; data from
+  lattice_data.py (run logs).
+- `sedov_cost`: Sedov L1 density error vs GPU-seconds, AMR and uniform, four codes; data/sedov.dat.
 
 Data: `mfc-simple-v2/results.csv` (+ `mfc-simple-v3/results.csv`) and `progress/data.json`. Style: `style.tex`.

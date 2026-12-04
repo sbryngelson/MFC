@@ -1,0 +1,6 @@
+# 3D_amr_blast_lattice, 240-step loop (s); one 200^3 unit cube per GCD. MFC = a24bdf65d; mfcold = before the flux-register reset fix
+np mfcsub mfclock mfcuni cnssub cnslock pelecsub peleclock mfcoldsub mfcoldlock
+512 119.3 41.9 23.0 62.0 24.2 157.6 62.7 122.0 42.5
+2048 124.2 43.7 23.1 67.0 26.1 167.6 66.8 143.0 48.7
+4096 128.9 46.6 23.2 73.6 28.5 180.2 76.1 197.0 60.8
+8192 138.1 48.9 23.2 89.1 34.1 210.9 84.9 305.0 84.1

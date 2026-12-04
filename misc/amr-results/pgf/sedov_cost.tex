@@ -1,0 +1,25 @@
+\documentclass[border=4pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[xmode=log, ymode=log, width=8cm, height=6.2cm, xlabel={GPU-seconds to $t = 0.08$ (8 GCDs)},
+  ylabel={relative $L_1$ density error}, title={Sedov: error against cost}, legend style={at={(1.03,1)}, anchor=north west},
+  legend columns=1, xmin=80, xmax=8000, ymin=0.05, ymax=0.17,
+  ytick={0.05,0.06,0.08,0.1,0.12,0.15}, yticklabels={0.05,0.06,0.08,0.10,0.12,0.15}]
+  \addplot[mfc3] table[x=gpus, y=err] {data/sedov_mfc_amr.dat}; \addlegendentry{MFC AMR}
+  \addplot[mfc1] table[x=gpus, y=err] {data/sedov_mfc_uni.dat}; \addlegendentry{MFC uniform}
+  \ifamrex
+  \addplot[amrex] table[x=gpus, y=err] {data/sedov_cns_amr.dat}; \addlegendentry{CNS AMR}
+  \addplot[amrex, dashed, mark options={solid, fill=white}] table[x=gpus, y=err] {data/sedov_cns_uni.dat};
+  \addlegendentry{CNS uniform}
+  \fi
+  \addplot[pelec] table[x=gpus, y=err] {data/sedov_pelec_amr.dat}; \addlegendentry{PeleC AMR}
+  \addplot[pelec, dashed, mark options={solid, fill=white}] table[x=gpus, y=err] {data/sedov_pelec_uni.dat};
+  \addlegendentry{PeleC uniform}
+  \addplot[color=orange!80!black, thick, mark=diamond*, mark size=2.6pt] table[x=gpus, y=err] {data/sedov_athenak_amr.dat};
+  \addlegendentry{AthenaK AMR}
+  \addplot[color=orange!80!black, thick, dashed, mark=diamond, mark size=2.6pt] table[x=gpus, y=err]
+    {data/sedov_athenak_uni.dat}; \addlegendentry{AthenaK uniform}
+\end{axis}
+\end{tikzpicture}
+\end{document}

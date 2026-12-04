@@ -1,0 +1,15 @@
+\documentclass[border=4pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[ybar stacked, bar width=16pt, width=8cm, height=6cm, symbolic x coords={512,2048,4096,8192,16384},
+  xtick=data, xlabel={GPUs}, ylabel={seconds (max over ranks)}, ymin=0, grid=none,
+  title={MFC subcycled lattice: where the step loop goes}, legend style={at={(1.03,1)}, anchor=north west}, legend reversed,
+  enlarge x limits=0.15]
+  \addplot[fill=mfc, draw=white] table[x=np, y=rhs] {data/lattice_phases.dat}; \addlegendentry{fine RHS}
+  \addplot[fill=mfc!45, draw=white] table[x=np, y=coarse] {data/lattice_phases.dat}; \addlegendentry{coarse step}
+  \addplot[fill=amrex, draw=white] table[x=np, y=regrid] {data/lattice_phases.dat}; \addlegendentry{regrid}
+  \addplot[fill=pelec!50, draw=white] table[x=np, y=other] {data/lattice_phases.dat}; \addlegendentry{other}
+\end{axis}
+\end{tikzpicture}
+\end{document}
