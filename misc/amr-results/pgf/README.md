@@ -21,6 +21,8 @@ Rebuild after new results land:
   fix) vs AMReX CNS vs PeleC, subcycled and lock-step; data/lattice.dat (from docs/documentation/amr.md#amr-scaling).
 - `lattice_phases`: MFC subcycled step loop split into fine RHS, coarse step, regrid and other; data from
   lattice_data.py (run logs).
+- `lattice_strong`: strong scaling of the 512-GCD lattice problem to 8192 GCDs (subcycled, lock-step, uniform) and its
+  efficiency; data/lattice_strong.dat.
 - `sedov_cost`: Sedov L1 density error vs GPU-seconds, AMR and uniform, four codes; data/sedov.dat.
 
 Data: `mfc-simple-v2/results.csv` (+ `mfc-simple-v3/results.csv`) and `progress/data.json`. Style: `style.tex`.

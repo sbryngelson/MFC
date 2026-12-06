@@ -1,0 +1,7 @@
+# 3D_amr_blast_lattice --gpus 512 problem (512 unit cubes of 200^3) on more GCDs, 240-step loop (s); MFC on the #2582 branch (regrid fix)
+np sub lock uni
+512 119.3 41.9 23.0
+1024 71.7 26.6 14.8
+2048 42.0 19.1 7.86
+4096 33.7 11.5 4.66
+8192 32.4 10.7 3.32

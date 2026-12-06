@@ -1,0 +1,23 @@
+\documentclass[border=4pt]{standalone}
+\input{style}
+\pgfplotsset{str/.style={xmode=log, log basis x=2, xtick={512,1024,2048,4096,8192}, xticklabels={512,1024,2048,4096,8192},
+  xlabel={GPUs (fixed 512-GPU problem)}, xmin=400, xmax=10000}}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.8cm}, str]
+\nextgroupplot[title={MFC strong scaling: 240 coarse steps}, ylabel={step-loop seconds}, ymode=log, ymin=2, ymax=200]
+  \addplot[mfc3] table[x=np, y=sub] {data/lattice_strong.dat};
+  \addplot[mfc3, dashed, mark options={solid}] table[x=np, y=lock] {data/lattice_strong.dat};
+  \addplot[mfc2, dotted] table[x=np, y=uni] {data/lattice_strong.dat};
+  \addplot[gray, thin, domain=512:8192, samples=2] {119.3*512/x} node[pos=0.7, sloped, below, font=\scriptsize] {ideal};
+\nextgroupplot[title={Strong-scaling efficiency from 512}, ylabel={efficiency (ideal = 1)}, ymin=0, ymax=1.05,
+  legend pos=south west]
+  \addplot[mfc3] table[x=np, y expr=119.3*512/(\thisrow{np}*\thisrow{sub})] {data/lattice_strong.dat};
+  \addlegendentry{subcycled}
+  \addplot[mfc3, dashed, mark options={solid}] table[x=np, y expr=41.9*512/(\thisrow{np}*\thisrow{lock})] {data/lattice_strong.dat};
+  \addlegendentry{lock-step}
+  \addplot[mfc2, dotted] table[x=np, y expr=23.0*512/(\thisrow{np}*\thisrow{uni})] {data/lattice_strong.dat};
+  \addlegendentry{uniform}
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
