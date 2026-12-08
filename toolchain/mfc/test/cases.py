@@ -5063,6 +5063,7 @@ def list_cases() -> typing.List[TestCaseBuilder]:
 
             # # List of all example cases that will be skipped during testing
             cases_to_skip = [
+                "3D_scramjet_combustor",  # 15M-cell reacting 3D duct with STL walls: a production run, not a regression test
                 "2D_ibm_cfl_dt",
                 # Full-length demonstration runs (800 x 240, 1 to 2 ms); IB injection is tested on 2D_ibm_liquid_injector
                 "2D_ibm_cavity_flameholder",
