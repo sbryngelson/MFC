@@ -4,12 +4,12 @@ Four ray-traced movies of one MFC run of `../case.py` at its defaults: a hydroge
 
 | File | View |
 |---|---|
-| `scramjet_side_4k.mp4` | The whole combustor from the side, with the near side wall cut away like an optical-access window |
-| `scramjet_cavity_4k.mp4` | Close up, looking upstream into the cavity flame holder |
-| `scramjet_top_4k.mp4` | From above, with the top wall and the schlieren screen removed, showing how far the burning spreads across the span |
-| `scramjet_fly_4k.mp4` | A camera that travels downstream as time advances, from the ramp injector to the exit |
+| `scramjet_side.mp4` | The whole combustor from the side, with the near side wall cut away like an optical-access window |
+| `scramjet_cavity.mp4` | Close up, looking upstream into the cavity flame holder |
+| `scramjet_top.mp4` | From above, with the top wall and the schlieren screen removed, showing how far the burning spreads across the span |
+| `scramjet_fly.mp4` | A camera that travels downstream as time advances, from the ramp injector to the exit |
 
-Each movie has 120 frames, one every 5 µs of simulated time (0 to 595 µs). They play at 12 frames per second, so each lasts 10 s, and they are 3840 × 2160.
+Each movie has 120 frames, one every 5 µs of simulated time (0 to 595 µs). They play at 12 frames per second, so each lasts 10 s, and they are 1920 × 1080.
 
 ## What is shown
 
@@ -42,7 +42,7 @@ The cavity lights first. Flame then climbs the cavity's shear layer and burns al
 **The rendering**
 - Each save is converted by `../render/prep.py`: the temperature, Y_OH and Y_H2 volumes, the schlieren image, and the wall solids clipped from the STLs.
 - `../render/blend.py` renders the frame in Blender 4.2 (Cycles, CPU, 128 samples per pixel).
-- `../render/frames_task.sh` spreads frames over Slurm tasks. The movies used `frames_task.sh <case> 128 side,cavity,top,fly 200 4k`, one task per node, then ffmpeg (`-framerate 12 -c:v libx264 -crf 20 -pix_fmt yuv420p`).
+- `../render/frames_task.sh` spreads frames over Slurm tasks. The movies used `frames_task.sh <case> 128 side,cavity,top,fly`, one task per node, then ffmpeg (`-framerate 12 -c:v libx264 -crf 18 -pix_fmt yuv420p`).
 
 ## What this run is not
 
