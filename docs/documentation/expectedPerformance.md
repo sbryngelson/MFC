@@ -205,6 +205,8 @@ Results are for 16M grid cells per GPU (`--scaling weak --memory 32`):
 
 The 8- and 16-node times are the mean of two runs, which differed by less than 1%.
 The 4,096-node GPU-aware time is the faster of two runs in the same job; the other took 0.0963 s/rhs (94%).
+From 8 to 4,096 nodes the median rank's time grows only 2% with GPU-aware MPI (0.0896 to 0.0916 s/rhs) and not at all with host-staged MPI.
+Most of the efficiency loss is the spread across GPUs: the slowest rank, which sets the pace, is 1-2% behind the median at 8 nodes and 4-8% behind at 4,096 nodes.
 GPU-aware MPI is 3-9% faster than host-staged MPI.
 On Intel GPUs, MFC pads GPU-aware MPI halo messages to a multiple of 64 KiB: Aurora's MPICH crashes (an `ofi_pipeline.c` assertion in `MPI_Waitall`) when the last 1 MiB pipeline chunk of a device message is only a few KiB, which uneven domain decompositions produce.
 At 4,096 nodes, ROMIO's collective read of the grid files (`MPI_File_read_all` in `s_read_parallel_grid_data_files`) stalled for more than 10 minutes; at 2,048 nodes pre-processing took 14 s.
